@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cvuo86fjynmy"]
+
+[ext_resource type="Script" uid="uid://c41b7ct2krgmt" path="res://scenes/components/cam_changer/cam_changer.gd" id="1_1pdbd"]
+
+[node name="cam_changer" type="Area3D" unique_id=1116472560 groups=["interactable"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_1pdbd")

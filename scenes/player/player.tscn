@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cwail4sx638mt"]
+
+[ext_resource type="Script" uid="uid://8bal3hqt14uh" path="res://scenes/player/player.gd" id="1_oul6g"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_38ls3"]
+
+[node name="player" type="CharacterBody3D" unique_id=7932435]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+script = ExtResource("1_oul6g")
+
+[node name="standin_Collision" type="CollisionShape3D" parent="." unique_id=1764339055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_38ls3")
+
+[node name="head" type="Node3D" parent="." unique_id=801340548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=989422006]
+current = true
+
+[node name="interactable_raycast" type="RayCast3D" parent="head" unique_id=1584167437]
+transform = Transform3D(1, -6.405658e-08, 4.37114e-08, 4.37114e-08, -6.4056564e-08, -1, 4.37114e-08, 1.4654434, -4.3711385e-08, 2.078885e-08, 0, -0.47559333)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=161366847]
+
+[node name="crosshair" type="Label" parent="UI" unique_id=601311254]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -12.0
+offset_right = 20.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="interact_label" type="Label" parent="UI" unique_id=319932269]
+offset_left = 430.0
+offset_top = 291.0
+offset_right = 548.0
+offset_bottom = 319.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "E to interact"

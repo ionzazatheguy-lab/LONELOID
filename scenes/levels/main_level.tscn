@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://caoewhw4lr35n"]
+
+[ext_resource type="PackedScene" uid="uid://cwail4sx638mt" path="res://scenes/player/player.tscn" id="1_ojqrr"]
+[ext_resource type="Texture2D" uid="uid://df2pc6n6u678a" path="res://assets/proto_tex/Dark/texture_09.png" id="2_fke1l"]
+[ext_resource type="Texture2D" uid="uid://bhc06xnod8kf4" path="res://assets/proto_tex/Orange/texture_05.png" id="3_fke1l"]
+[ext_resource type="Script" uid="uid://c41b7ct2krgmt" path="res://scenes/components/cam_changer/cam_changer.gd" id="4_hn3as"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yb8kn"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_43k3a"]
+sky_material = SubResource("ProceduralSkyMaterial_yb8kn")
+
+[sub_resource type="Environment" id="Environment_ttu8v"]
+background_energy_multiplier = 0.0
+sky = SubResource("Sky_43k3a")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hn3as"]
+albedo_texture = ExtResource("2_fke1l")
+uv1_triplanar = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7gwu6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_geiq8"]
+albedo_texture = ExtResource("3_fke1l")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_geiq8"]
+size = Vector3(1.5848999, 1.4493408, 1.9587402)
+
+[node name="Main_level" type="Node3D" unique_id=1474759695]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1611910877]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=676284694]
+environment = SubResource("Environment_ttu8v")
+
+[node name="player" parent="." unique_id=7932435 instance=ExtResource("1_ojqrr")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.735794, 0.123820305, -4.3936424)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1881818531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5991354, 0)
+material_override = SubResource("StandardMaterial3D_hn3as")
+use_collision = true
+size = Vector3(18, 1, 18)
+material = SubResource("ShaderMaterial_7gwu6")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1562636370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9008646, 8.5)
+material_override = SubResource("StandardMaterial3D_hn3as")
+use_collision = true
+size = Vector3(18, 6, 1)
+material = SubResource("ShaderMaterial_7gwu6")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1761576718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9008646, -8.5)
+material_override = SubResource("StandardMaterial3D_hn3as")
+use_collision = true
+size = Vector3(18, 6, 1)
+material = SubResource("ShaderMaterial_7gwu6")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=860837582]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 2.9008646, -0.5)
+material_override = SubResource("StandardMaterial3D_hn3as")
+use_collision = true
+size = Vector3(18, 6, 1)
+material = SubResource("ShaderMaterial_7gwu6")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=777349021]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9, 2.9008646, -0.5)
+material_override = SubResource("StandardMaterial3D_hn3as")
+use_collision = true
+size = Vector3(18, 6, 1)
+material = SubResource("ShaderMaterial_7gwu6")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=187070143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+light_color = Color(0.82923245, 0.08196771, 0.31132618, 1)
+omni_range = 11.65
+omni_attenuation = -0.356
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=904668372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2216737, 0.42251682, 0)
+material_override = SubResource("StandardMaterial3D_geiq8")
+use_collision = true
+
+[node name="CamChanger" type="Area3D" parent="CSGBox3D6" unique_id=1142185456 node_paths=PackedStringArray("marker") groups=["interactable"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_hn3as")
+marker = NodePath("Marker3D")
+can_look = true
+metadata/_custom_type_script = "uid://c41b7ct2krgmt"
+
+[node name="Marker3D" type="Marker3D" parent="CSGBox3D6/CamChanger" unique_id=1011756791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82361186, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D6/CamChanger" unique_id=1771663710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.093170166, 0.22467041, -0.033813477)
+shape = SubResource("BoxShape3D_geiq8")
