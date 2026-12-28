@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ddccm25dafcep"]
+
+[ext_resource type="Script" uid="uid://cijpmnuixt54t" path="res://scenes/components/pickable_object/pickable_object.gd" id="1_eq3q1"]
+
+[node name="Pickable_object" type="StaticBody3D" unique_id=736131948 groups=["interactable"]]
+collision_layer = 3
+script = ExtResource("1_eq3q1")

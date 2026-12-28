@@ -14,6 +14,10 @@ config/name="LONELOID"
 run/main_scene="uid://caoewhw4lr35n"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
+[autoload]
+
+DialogueBox="*uid://lrrb8pu4xl75"
+
 [display]
 
 window/size/viewport_width=1920
@@ -29,6 +33,8 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 [global_group]
 
 interactable="for all interactable objects"
+no_place=""
+player=""
 
 [input]
 

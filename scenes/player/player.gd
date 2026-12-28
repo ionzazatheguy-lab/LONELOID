@@ -6,6 +6,8 @@ extends CharacterBody3D
 
 @onready var interactable_raycast: RayCast3D = $head/interactable_raycast
 @onready var interact_label: Label = $UI/interact_label
+@onready var place_label: Label = $UI/place_label
+@onready var pickup_sfx: AudioStreamPlayer3D = $pickup_sfx
 
 
 @onready var camera_3d = $head/Camera3D
@@ -37,6 +39,7 @@ var can_sprint:bool = true
 #@export var sprint_jumping = 8.5
 
 func _ready():
+	place_label.visible = false
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	if interact_label.visible == true:
 		interact_label.visible =  false
@@ -47,7 +50,7 @@ func _input(event):
 		return
 	if cam_tween.is_running():
 		return
-	if event.is_action_pressed("cancel_interact"):
+	if event.is_action_pressed("interact"):
 		exit_camera_focus()
 	elif focus_can_look and event is InputEventMouseMotion:
 		camera_3d.rotation.y -= deg_to_rad(event.relative.x * mouse_sensi)
@@ -130,6 +133,10 @@ func focus_camera(marker:Marker3D , can_look = true):
 	focus = true
 	focus_can_look = can_look
 	
+	if has_meta("held"):
+		get_meta("held").visible = false
+
+	
 	cam_home = camera_3d.transform   
 	camera_3d.top_level = true        
 	cam_tween = create_tween()
@@ -139,16 +146,26 @@ func exit_camera_focus():
 	cam_tween = create_tween()
 	cam_tween.tween_property(camera_3d , "global_transform" , head.global_transform * cam_home , tween_duration)
 	await cam_tween.finished
+	
 	camera_3d.top_level = false      
 	camera_3d.transform = cam_home
 	focus = false
+	if has_meta("held"):
+		get_meta("held").visible = true
+	
+	
+	
 func interaction():
-	if interactable_raycast.is_colliding():
-		interact_label.visible = true
-		if Input.is_action_just_pressed("interact"):
-			var interacted_obj = interactable_raycast.get_collider()
-			if interacted_obj.has_method("interact") and interacted_obj.is_in_group("interactable"):
-				interacted_obj.interact(self)
-	else:
-		if interact_label.visible == true:
-			interact_label.visible = false
+	#if Input.is_action_just_pressed("interact"):
+	#	print("looking at: ", interactable_raycast.get_collider(), " | holding: ", get_meta("held", null))
+	
+	var obj = interactable_raycast.get_collider()
+	var can_interact = obj != null and obj.is_in_group("interactable")
+	
+	interact_label.visible = can_interact
+	if can_interact and Input.is_action_just_pressed("interact") and obj.has_method("interact"):
+		obj.interact(self)
+	
+	
+		#if interact_label.visible == true:
+		#	interact_label.visible = false
