@@ -20,7 +20,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 current = true
 
 [node name="interactable_raycast" type="RayCast3D" parent="head" unique_id=1584167437]
-transform = Transform3D(1, -6.405658e-08, 4.37114e-08, 4.37114e-08, -6.4056564e-08, -1, 4.37114e-08, 1.4654434, -4.3711385e-08, 2.078885e-08, 0, -0.47559333)
+transform = Transform3D(1.044, -5.7043373e-08, 1.994756e-15, 0, -5.704336e-08, -1.044, 4.5634703e-08, 1.305, -4.563469e-08, 2.078885e-08, 0, -0.47559333)
 collision_mask = 3
 collide_with_areas = true
 

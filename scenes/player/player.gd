@@ -1,5 +1,8 @@
 extends CharacterBody3D
 
+signal left_computer
+signal entered_computer
+
 @onready var head = $head
 @onready var standin_collision = $standin_Collision
 
@@ -132,6 +135,7 @@ func camera_movement(event):
 func focus_camera(marker:Marker3D , can_look = true):
 	focus = true
 	focus_can_look = can_look
+	interact_label.visible = false
 	
 	if has_meta("held"):
 		get_meta("held").visible = false
@@ -141,8 +145,11 @@ func focus_camera(marker:Marker3D , can_look = true):
 	camera_3d.top_level = true        
 	cam_tween = create_tween()
 	cam_tween.tween_property(camera_3d, "global_transform", marker.global_transform, tween_duration)
+	await cam_tween.finished
+	entered_computer.emit()
 	
 func exit_camera_focus():
+	left_computer.emit()
 	cam_tween = create_tween()
 	cam_tween.tween_property(camera_3d , "global_transform" , head.global_transform * cam_home , tween_duration)
 	await cam_tween.finished

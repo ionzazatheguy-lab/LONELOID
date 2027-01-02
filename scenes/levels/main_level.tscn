@@ -2,13 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://cwail4sx638mt" path="res://scenes/player/player.tscn" id="1_ojqrr"]
 [ext_resource type="Texture2D" uid="uid://df2pc6n6u678a" path="res://assets/proto_tex/Dark/texture_09.png" id="2_fke1l"]
-[ext_resource type="Texture2D" uid="uid://bhc06xnod8kf4" path="res://assets/proto_tex/Orange/texture_05.png" id="3_fke1l"]
-[ext_resource type="Script" uid="uid://c41b7ct2krgmt" path="res://scenes/components/cam_changer/cam_changer.gd" id="4_hn3as"]
+[ext_resource type="PackedScene" uid="uid://besst485ewsk1" path="res://scenes/table/table.tscn" id="2_g2oho"]
 [ext_resource type="PackedScene" uid="uid://ddccm25dafcep" path="res://scenes/components/pickable_object/pickable_object.tscn" id="5_tkkka"]
 [ext_resource type="Texture2D" uid="uid://dgao8jpavsu6f" path="res://assets/proto_tex/Orange/texture_08.png" id="6_8lk3y"]
 [ext_resource type="PackedScene" uid="uid://lrrb8pu4xl75" path="res://scenes/components/dialogue/dialogue_box.tscn" id="7_8lk3y"]
 [ext_resource type="Script" uid="uid://cy6mchkfi2rxs" path="res://scenes/components/dialogue/dialogue_component.gd" id="8_kwk8y"]
 [ext_resource type="Script" uid="uid://dq04ffvgie77h" path="res://scenes/components/dialogue/dilogue_line.gd" id="9_c7w6w"]
+[ext_resource type="PackedScene" uid="uid://beybdskkbc6qy" path="res://scenes/computer/computer.tscn" id="10_c0gn3"]
+[ext_resource type="PackedScene" uid="uid://cdd6p5h6uuibi" path="res://assets/old_pc/old_pc.blend" id="10_erkku"]
+[ext_resource type="Texture2D" uid="uid://tp4052us5bc1" path="res://assets/old_pc/old_pc.png" id="11_63vgv"]
+[ext_resource type="Shader" uid="uid://ctofv1vj1aihu" path="res://shaders/psx/psx.gdshader" id="12_63vgv"]
+[ext_resource type="PackedScene" uid="uid://b50u3i8bhnjwg" path="res://assets/old_pc/mouse.glb" id="14_pmkt5"]
+[ext_resource type="Texture2D" uid="uid://xo0snvgiaduv" path="res://assets/old_pc/mouse.png" id="15_413c4"]
+[ext_resource type="PackedScene" uid="uid://cf3r4dcgf6qub" path="res://assets/Bed/Bed.blend" id="15_pmkt5"]
+[ext_resource type="PackedScene" uid="uid://plcltqx1db" path="res://assets/Bedside Table/Bedside Table.blend" id="16_5ru7i"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yb8kn"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -21,12 +28,6 @@ sky_material = SubResource("ProceduralSkyMaterial_yb8kn")
 background_energy_multiplier = 0.0
 sky = SubResource("Sky_43k3a")
 glow_enabled = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_geiq8"]
-albedo_texture = ExtResource("3_fke1l")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_geiq8"]
-size = Vector3(1.5848999, 1.4493408, 1.9587402)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h35hl"]
 size = Vector3(0.22155762, 0.2520752, 0.23950195)
@@ -50,8 +51,27 @@ size = Vector3(1.0678711, 1, 1)
 
 [sub_resource type="Resource" id="Resource_prx3h"]
 script = ExtResource("9_c7w6w")
+speaker = "AVI"
+text = "IM Gonna fucking kill u"
 chars_per_second = 25.0
 metadata/_custom_type_script = "uid://dq04ffvgie77h"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c0gn3"]
+shader = ExtResource("12_63vgv")
+shader_parameter/dither_strength = 0.400000019
+shader_parameter/enabled = true
+shader_parameter/dithering = true
+shader_parameter/colors = 12
+shader_parameter/dither_size = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2oho"]
+albedo_texture = ExtResource("11_63vgv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ru7i"]
+albedo_texture = ExtResource("15_413c4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ej2ut"]
+albedo_color = Color(1, 0, 0, 1)
 
 [node name="Main_level" type="Node3D" unique_id=1474759695]
 
@@ -71,24 +91,11 @@ light_color = Color(0.82923245, 0.08196771, 0.31132618, 1)
 omni_range = 11.65
 omni_attenuation = -0.356
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=904668372]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2216737, 0.42251682, 0)
-material_override = SubResource("StandardMaterial3D_geiq8")
-use_collision = true
-
-[node name="CamChanger" type="Area3D" parent="CSGBox3D6" unique_id=1142185456 node_paths=PackedStringArray("marker") groups=["interactable"]]
-collision_layer = 2
-collision_mask = 0
-script = ExtResource("4_hn3as")
-marker = NodePath("Marker3D")
-metadata/_custom_type_script = "uid://c41b7ct2krgmt"
-
-[node name="Marker3D" type="Marker3D" parent="CSGBox3D6/CamChanger" unique_id=1011756791]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82361186, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D6/CamChanger" unique_id=1771663710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.093170166, 0.22467041, -0.033813477)
-shape = SubResource("BoxShape3D_geiq8")
+[node name="table" parent="." unique_id=951932041 node_paths=PackedStringArray("shader_layer", "computer_layer", "player") instance=ExtResource("2_g2oho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9960139, 0.42251682, -0.8439914)
+shader_layer = NodePath("../shaders")
+computer_layer = NodePath("../computer")
+player = NodePath("../player")
 
 [node name="Pickable_object" parent="." unique_id=736131948 instance=ExtResource("5_tkkka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8482994, 0)
@@ -127,7 +134,7 @@ size = Vector3(18, 6, 1)
 material = SubResource("ShaderMaterial_7gwu6")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="cgs" unique_id=860837582]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 2.9008646, -0.5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.99999, 2.9008646, -0.50057113)
 material_override = SubResource("StandardMaterial3D_hn3as")
 use_collision = true
 size = Vector3(18, 6, 1)
@@ -139,6 +146,10 @@ material_override = SubResource("StandardMaterial3D_hn3as")
 use_collision = true
 size = Vector3(18, 6, 1)
 material = SubResource("ShaderMaterial_7gwu6")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="cgs" unique_id=1809835081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.945854, 0.38002563, -2.1123805)
+size = Vector3(1, 0.71484375, 1)
 
 [node name="dialogue_box" parent="." unique_id=1159989310 instance=ExtResource("7_8lk3y")]
 
@@ -158,3 +169,41 @@ trigger = 0
 area = NodePath("..")
 lines = Array[ExtResource("9_c7w6w")]([SubResource("Resource_prx3h")])
 metadata/_custom_type_script = "uid://cy6mchkfi2rxs"
+
+[node name="shaders" type="CanvasLayer" parent="." unique_id=2131837928]
+
+[node name="ColorRect" type="ColorRect" parent="shaders" unique_id=916176229]
+material = SubResource("ShaderMaterial_c0gn3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="computer" parent="." unique_id=118771048 instance=ExtResource("10_c0gn3")]
+visible = false
+
+[node name="old_pc" parent="." unique_id=1412146868 instance=ExtResource("10_erkku")]
+transform = Transform3D(0.02421544, 0, 0.49941328, 0, 0.5, 0, -0.49941328, 0, 0.02421544, -2.0672984, 0.7421919, -2.341165)
+
+[node name="Plane" parent="old_pc" index="1" unique_id=727276881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0498357, 0, 0)
+material_override = SubResource("StandardMaterial3D_g2oho")
+
+[node name="mouse" parent="old_pc" unique_id=2020121497 instance=ExtResource("14_pmkt5")]
+transform = Transform3D(0.091572955, 0, -1.4972022, 0, 1.5, 0, 1.4972022, 0, 0.091572955, 0.9689269, -0.12154281, 0.75943637)
+
+[node name="Plane_001" parent="old_pc/mouse" index="0" unique_id=198553551]
+transform = Transform3D(1, 0, 1.4901161e-08, 0, 1, 0, -1.1175871e-08, 0, 2.4186175, -0.031040668, 0.08659762, 1.1197617)
+material_override = SubResource("StandardMaterial3D_5ru7i")
+surface_material_override/0 = SubResource("StandardMaterial3D_ej2ut")
+
+[node name="Bed" parent="." unique_id=1582595993 instance=ExtResource("15_pmkt5")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -6.807855, -0.26849437, 6.027824)
+
+[node name="Bedside Table" parent="." unique_id=1889822958 instance=ExtResource("16_5ru7i")]
+transform = Transform3D(-0.24966659, 0, 0.012907285, 0, 0.25, 0, -0.012907285, 0, -0.24966659, -5.1582637, -0.0991354, 7.6374006)
+
+[editable path="old_pc"]
+[editable path="old_pc/mouse"]

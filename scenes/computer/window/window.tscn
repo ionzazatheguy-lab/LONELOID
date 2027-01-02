@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://b0f7y1usu6lht"]
+
+[ext_resource type="Script" uid="uid://c70eesy80tev8" path="res://scenes/computer/window/window.gd" id="1_1qp2h"]
+[ext_resource type="Texture2D" uid="uid://cat2nucph267p" path="res://assets/computer_screen/Frame/UI Theme.png" id="2_nbxu2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7b1k7"]
+atlas = ExtResource("2_nbxu2")
+region = Rect2(12, 42, 66, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djvcs"]
+atlas = ExtResource("2_nbxu2")
+region = Rect2(14, 393, 67, 29)
+
+[node name="window" type="Control" unique_id=1877778991]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 979.0
+offset_bottom = 679.0
+script = ExtResource("1_1qp2h")
+
+[node name="window" type="NinePatchRect" parent="." unique_id=119163699]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_7b1k7")
+region_rect = Rect2(0, 0, 66, 66)
+patch_margin_left = 9
+patch_margin_top = 9
+patch_margin_right = 9
+patch_margin_bottom = 9
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="header2" type="NinePatchRect" parent="." unique_id=1308552087]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 35.0
+grow_horizontal = 2
+mouse_filter = 0
+texture = SubResource("AtlasTexture_djvcs")
+region_rect = Rect2(0, 0, 33, 29)
+patch_margin_left = 54
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="close_button" type="NinePatchRect" parent="header2" unique_id=1133208087]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 35.0
+grow_horizontal = 0
+mouse_filter = 0
+texture = ExtResource("2_nbxu2")
+region_rect = Rect2(447, 236, 21, 21)
+
+[node name="resize_handle" type="Control" parent="." unique_id=1495068061]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -41.0
+offset_top = -39.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_default_cursor_shape = 12

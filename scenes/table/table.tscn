@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://besst485ewsk1"]
+
+[ext_resource type="Script" uid="uid://c41b7ct2krgmt" path="res://scenes/components/cam_changer/cam_changer.gd" id="1_ov72x"]
+[ext_resource type="Script" uid="uid://dlsyjn1y5it2n" path="res://scenes/table/table.gd" id="1_qxbf1"]
+[ext_resource type="Texture2D" uid="uid://bvijsmlvh3ja2" path="res://assets/proto_tex/Dark/texture_05.png" id="2_qxbf1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_geiq8"]
+size = Vector3(0.8251915, 1.1466675, 0.8059387)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wpgb8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0y6hh"]
+albedo_texture = ExtResource("2_qxbf1")
+
+[sub_resource type="BoxMesh" id="BoxMesh_vd5qv"]
+
+[node name="table" type="StaticBody3D" unique_id=951932041]
+script = ExtResource("1_qxbf1")
+
+[node name="CamChanger" type="Area3D" parent="." unique_id=425469166 node_paths=PackedStringArray("marker") groups=["interactable"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_ov72x")
+marker = NodePath("Marker3D")
+metadata/_custom_type_script = "uid://c41b7ct2krgmt"
+
+[node name="Marker3D" type="Marker3D" parent="CamChanger" unique_id=428252144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82361186, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CamChanger" unique_id=228114100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022073746, 0.07333374, -0.033615112)
+shape = SubResource("BoxShape3D_geiq8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1562388118]
+shape = SubResource("BoxShape3D_wpgb8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1662149025]
+material_override = SubResource("StandardMaterial3D_0y6hh")
+mesh = SubResource("BoxMesh_vd5qv")
